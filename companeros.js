@@ -57,7 +57,7 @@ const REGALOS_POR_COMPANERO = {
     premioDetalle: "(Por siempre estar chambeando al cien… ni los búhos del estacionamiento le aguantan el ritmo)",
     titulo: "¡Feliz Navidad!",
     mensaje:
-      "Tía Rosy, gracias por su calidez, por estar siempre al pendiente y por darle tan bonita vibra al equipo durante este año. Le deseo una Navidad llena de paz, salud y momentos felices con los suyos.",
+      "Tía Rosy, gracias por su calidez, por estar siempre al pendiente. Le deseo una Navidad llena de paz, salud y momentos felices con los suyos.",
     dedicatoria: "Abre tu regalo y disfruta mucho estas fechas 🎄"
   }
 };
