@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#102520" />
+  <title>Oxxo 2026</title>
+  <style>
+    :root {
+      --bg-top: #0d1f1b;
+      --bg-bottom: #261015;
+      --card-bg: rgba(18, 34, 29, 0.88);
+      --border: rgba(248, 222, 164, 0.28);
+      --gold: #f5cf76;
+      --gold-soft: #fae6b4;
+      --cream: #f8f5ee;
+      --muted: #c8d3ce;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(200, 62, 55, 0.28), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(245, 207, 118, 0.16), transparent 40%),
+        linear-gradient(170deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 32px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .flake {
+      position: absolute;
+      top: -12px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: var(--size, 14px);
+      left: var(--x, 50%);
+      animation: fall var(--dur, 9s) linear var(--delay, 0s) infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translate3d(0, -16px, 0);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.85;
+      }
+      85% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate3d(var(--drift, 18px), 105dvh, 0);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--gold-soft);
+      background: rgba(245, 207, 118, 0.12);
+      border: 1px solid rgba(245, 207, 118, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .recipient {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-size: 28px;
+      line-height: 1.2;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .message {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--cream);
+      margin-bottom: 18px;
+    }
+
+    .dedication {
+      font-size: 14px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+
+    .picker-box {
+      text-align: left;
+      margin-bottom: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(245, 207, 118, 0.22);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .picker-label {
+      display: block;
+      font-size: 12px;
+      color: var(--gold-soft);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 207, 118, 0.35);
+      background: #10231e;
+      color: var(--cream);
+      font-size: 15px;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gold-soft);
+      border: 1px solid rgba(245, 207, 118, 0.25);
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+  <main class="card">
+    <div class="badge" id="badge">Posada OXXO 2026</div>
+    <p class="recipient" id="destinatario">Para todo el equipo</p>
+    <h1 id="titulo">¡Felices fiestas!</h1>
+    <p class="message" id="mensaje"></p>
+    <div class="dedication" id="dedicatoria"></div>
+
+    <div class="picker-box">
+      <label class="picker-label" for="companeroSelect">Selecciona tu nombre para ver tu mensaje:</label>
+      <select id="companeroSelect">
+        <option value="">Elige tu nombre...</option>
+      </select>
+    </div>
+
+    <button class="btn-secondary" id="toggleMusicBtn" type="button">
+      ▶ Reproducir canción
+    </button>
+
+    <p class="status" id="statusText"></p>
+
+    <audio id="bgMusic" src="./Musica/Luis Miguel - Santa Claus Llegó A La Ciudad (Video Con Letra).mp4" autoplay loop preload="auto"></audio>
+  </main>
+
+  <script src="companeros.js"></script>
+  <script>
+    const MENSAJE_INICIAL = {
+      rolBadge: "Posada OXXO 2026",
+      destinatario: "Para todo el equipo",
+      titulo: "¡Felices fiestas!",
+      mensaje:
+        "Gracias a todos por un gran año juntos, por el apoyo en cada turno, las pláticas y las risas que nunca faltaron. Es un gusto compartir el día a día con ustedes. ¡Que pasen una Navidad muy feliz!",
+      dedicatoria: "Selecciona tu nombre abajo para leer tu mensaje personal 🎄"
+    };
+
+    const listaCompaneros =
+      typeof REGALOS_POR_COMPANERO !== "undefined" ? REGALOS_POR_COMPANERO : {};
+    const claves = Object.keys(listaCompaneros);
+
+    const selectEl = document.getElementById("companeroSelect");
+    const badgeEl = document.getElementById("badge");
+    const destinatarioEl = document.getElementById("destinatario");
+    const tituloEl = document.getElementById("titulo");
+    const mensajeEl = document.getElementById("mensaje");
+    const dedicatoriaEl = document.getElementById("dedicatoria");
+
+    claves.forEach((clave) => {
+      const option = document.createElement("option");
+      option.value = clave;
+      option.textContent = listaCompaneros[clave].nombre;
+      selectEl.appendChild(option);
+    });
+
+    function renderCompanero(clave) {
+      document.title = "Oxxo 2026";
+
+      if (!clave || !listaCompaneros[clave]) {
+        badgeEl.textContent = MENSAJE_INICIAL.rolBadge;
+        destinatarioEl.textContent = MENSAJE_INICIAL.destinatario;
+        tituloEl.textContent = MENSAJE_INICIAL.titulo;
+        mensajeEl.textContent = MENSAJE_INICIAL.mensaje;
+        dedicatoriaEl.textContent = MENSAJE_INICIAL.dedicatoria;
+        selectEl.value = "";
+        return;
+      }
+
+      const datos = listaCompaneros[clave];
+      badgeEl.textContent = datos.rolBadge;
+      destinatarioEl.textContent = `Para ${datos.nombre}`;
+      tituloEl.textContent = datos.titulo;
+      mensajeEl.textContent = datos.mensaje;
+      dedicatoriaEl.textContent = datos.dedicatoria;
+      selectEl.value = clave;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const keyParam = (params.get("u") || "").trim().toLowerCase();
+    renderCompanero(listaCompaneros[keyParam] ? keyParam : "");
+
+    selectEl.addEventListener("change", (event) => {
+      renderCompanero(event.target.value);
+    });
+
+    const audio = document.getElementById("bgMusic");
+    const toggleMusicBtn = document.getElementById("toggleMusicBtn");
+    const statusText = document.getElementById("statusText");
+
+    async function iniciarMusica() {
+      try {
+        await audio.play();
+        toggleMusicBtn.textContent = "⏸ Pausar canción";
+        return true;
+      } catch (err) {
+        toggleMusicBtn.textContent = "▶ Reproducir canción";
+        return false;
+      }
+    }
+
+    function desbloquearConPrimerToque() {
+      if (audio.paused) {
+        iniciarMusica();
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      const ok = await iniciarMusica();
+      if (!ok) {
+        document.addEventListener("pointerdown", desbloquearConPrimerToque, { once: true });
+      }
+    });
+
+    toggleMusicBtn.addEventListener("click", async () => {
+      if (audio.paused) {
+        const ok = await iniciarMusica();
+        if (!ok) {
+          statusText.textContent = "Revisa que cancion.mp3 esté en la carpeta.";
+        }
+      } else {
+        audio.pause();
+        toggleMusicBtn.textContent = "▶ Reanudar canción";
+        statusText.textContent = "Música en pausa";
+      }
+    });
+
+    const snowLayer = document.getElementById("snowLayer");
+    const totalFlakes = 18;
+    for (let i = 0; i < totalFlakes; i++) {
+      const flake = document.createElement("span");
+      flake.className = "flake";
+      flake.textContent = i % 3 === 0 ? "✦" : "❄";
+      flake.style.setProperty("--x", `${((i * 100) / totalFlakes) + (i % 4)}%`);
+      flake.style.setProperty("--size", `${11 + (i % 5) * 3}px`);
+      flake.style.setProperty("--dur", `${7 + (i % 5) * 2}s`);
+      flake.style.setProperty("--delay", `${-(i % 7) * 1.3}s`);
+      flake.style.setProperty("--drift", `${(i % 2 === 0 ? 1 : -1) * (10 + (i % 4) * 6)}px`);
+      snowLayer.appendChild(flake);
+    }
+  </script>
+</body>
+</html>
