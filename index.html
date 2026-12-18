@@ -116,6 +116,43 @@
       margin-bottom: 14px;
     }
 
+    .award-box {
+      background: linear-gradient(135deg, rgba(245, 207, 118, 0.18), rgba(200, 62, 55, 0.18));
+      border: 1px solid rgba(245, 207, 118, 0.45);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .award-box[hidden] {
+      display: none;
+    }
+
+    .award-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 4px;
+    }
+
+    .award-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.35;
+    }
+
+    .award-detail {
+      font-size: 13px;
+      color: var(--cream);
+      opacity: 0.9;
+      margin-top: 5px;
+      line-height: 1.4;
+      font-style: italic;
+    }
+
     .message {
       font-size: 16px;
       line-height: 1.6;
@@ -197,6 +234,13 @@
     <div class="badge" id="badge">Posada OXXO 2026</div>
     <p class="recipient" id="destinatario">Para todo el equipo</p>
     <h1 id="titulo">¡Felices fiestas!</h1>
+
+    <div class="award-box" id="premioBox" hidden>
+      <div class="award-label">🏆 Premio especial</div>
+      <div class="award-title" id="premioTexto"></div>
+      <div class="award-detail" id="premioDetalle"></div>
+    </div>
+
     <p class="message" id="mensaje"></p>
     <div class="dedication" id="dedicatoria"></div>
 
@@ -235,6 +279,9 @@
     const badgeEl = document.getElementById("badge");
     const destinatarioEl = document.getElementById("destinatario");
     const tituloEl = document.getElementById("titulo");
+    const premioBoxEl = document.getElementById("premioBox");
+    const premioTextoEl = document.getElementById("premioTexto");
+    const premioDetalleEl = document.getElementById("premioDetalle");
     const mensajeEl = document.getElementById("mensaje");
     const dedicatoriaEl = document.getElementById("dedicatoria");
 
@@ -252,6 +299,9 @@
         badgeEl.textContent = MENSAJE_INICIAL.rolBadge;
         destinatarioEl.textContent = MENSAJE_INICIAL.destinatario;
         tituloEl.textContent = MENSAJE_INICIAL.titulo;
+        premioBoxEl.hidden = true;
+        premioTextoEl.textContent = "";
+        premioDetalleEl.textContent = "";
         mensajeEl.textContent = MENSAJE_INICIAL.mensaje;
         dedicatoriaEl.textContent = MENSAJE_INICIAL.dedicatoria;
         selectEl.value = "";
@@ -262,6 +312,18 @@
       badgeEl.textContent = datos.rolBadge;
       destinatarioEl.textContent = `Para ${datos.nombre}`;
       tituloEl.textContent = datos.titulo;
+
+      if (datos.premio) {
+        premioTextoEl.textContent = datos.premio;
+        premioDetalleEl.textContent = datos.premioDetalle || "";
+        premioDetalleEl.hidden = !datos.premioDetalle;
+        premioBoxEl.hidden = false;
+      } else {
+        premioBoxEl.hidden = true;
+        premioTextoEl.textContent = "";
+        premioDetalleEl.textContent = "";
+      }
+
       mensajeEl.textContent = datos.mensaje;
       dedicatoriaEl.textContent = datos.dedicatoria;
       selectEl.value = clave;
@@ -271,18 +333,18 @@
     const keyParam = (params.get("u") || "").trim().toLowerCase();
     renderCompanero(listaCompaneros[keyParam] ? keyParam : "");
 
-    selectEl.addEventListener("change", (event) => {
-      renderCompanero(event.target.value);
-    });
-
     const audio = document.getElementById("bgMusic");
     const toggleMusicBtn = document.getElementById("toggleMusicBtn");
     const statusText = document.getElementById("statusText");
+    let musicaIniciada = false;
 
     async function iniciarMusica() {
       try {
         await audio.play();
+        musicaIniciada = true;
         toggleMusicBtn.textContent = "⏸ Pausar canción";
+        statusText.textContent = "Reproduciendo en bucle";
+        quitarListeners();
         return true;
       } catch (err) {
         toggleMusicBtn.textContent = "▶ Reproducir canción";
@@ -290,24 +352,39 @@
       }
     }
 
-    function desbloquearConPrimerToque() {
-      if (audio.paused) {
+    function desbloquearConGesto() {
+      if (!musicaIniciada || audio.paused) {
         iniciarMusica();
       }
+    }
+
+    function quitarListeners() {
+      document.removeEventListener("click", desbloquearConGesto);
+      document.removeEventListener("touchend", desbloquearConGesto);
     }
 
     window.addEventListener("DOMContentLoaded", async () => {
       const ok = await iniciarMusica();
       if (!ok) {
-        document.addEventListener("pointerdown", desbloquearConPrimerToque, { once: true });
+        document.addEventListener("click", desbloquearConGesto, { once: true });
+        document.addEventListener("touchend", desbloquearConGesto, { once: true });
+        statusText.textContent = "Toca la pantalla o elige tu nombre para activar la música";
       }
     });
 
-    toggleMusicBtn.addEventListener("click", async () => {
+    selectEl.addEventListener("change", (event) => {
+      renderCompanero(event.target.value);
+      if (audio.paused) {
+        iniciarMusica();
+      }
+    });
+
+    toggleMusicBtn.addEventListener("click", async (e) => {
+      e.stopPropagation();
       if (audio.paused) {
         const ok = await iniciarMusica();
         if (!ok) {
-          statusText.textContent = "Revisa que cancion.mp3 esté en la carpeta.";
+          statusText.textContent = "No se pudo iniciar la canción.";
         }
       } else {
         audio.pause();
